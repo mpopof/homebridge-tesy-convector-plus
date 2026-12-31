@@ -59,6 +59,55 @@ test('late settings are saved, and cached switches are restored or removed', asy
   assert.equal(api.registrations[0].getServiceById(api.hap.Service.Switch, 'tesy:feature:lockedDevice'), undefined);
 });
 
+test('a missing or invalid setting rejects writes immediately and keeps the thermostat available', async t => {
+  for (const feature of FEATURES) {
+    for (const value of [undefined, null, '', 'unknown']) {
+      const { platform, controller, client, api, C } = await fixture(t, {}, ALL);
+      if (value === undefined) delete client.snapshot[MAC].state[feature.key];
+      else client.snapshot[MAC].state[feature.key] = value;
+      await platform.refresh();
+      const gets = client.gets;
+      const on = switchFor(controller, feature.key).getCharacteristic(C.On);
+      const failure = api.hap.HAPStatus.SERVICE_COMMUNICATION_FAILURE;
+      await assert.rejects(on.handleGetRequest(), status => status === failure);
+      for (const target of [true, false]) {
+        await assert.rejects(on.handleSetRequest(target), status => status === failure);
+      }
+      assert.equal(client.commands.length, 0);
+      assert.equal(client.gets, gets, 'rejected without waiting for confirmation polls');
+      assert.equal(controller.available(), true);
+      assert.equal(controller.readTargetTemperature(), 22);
+      assert.equal(controller.thermostat.getCharacteristic(C.StatusFault).value, C.StatusFault.NO_FAULT);
+    }
+  }
+});
+
+test('a setting that disappears while its write is queued sends no command', async t => {
+  for (const feature of FEATURES) {
+    for (const value of [undefined, 'unknown']) {
+      const { platform, controller, client, api, C } = await fixture(t, {}, ALL);
+      const first = controller.setTemperature(24);
+      const queued = switchFor(controller, feature.key).getCharacteristic(C.On).handleSetRequest(false);
+      const rejected = assert.rejects(queued, status => status === api.hap.HAPStatus.SERVICE_COMMUNICATION_FAILURE);
+      await new Promise(resolve => setImmediate(resolve));
+      assert.deepEqual(client.commands.map(c => c.command), ['setTemp'], 'the switch write is still queued');
+      const { state } = client.snapshot[MAC];
+      state.temp = 24;
+      if (value === undefined) delete state[feature.key]; else state[feature.key] = value;
+      await platform.refresh();
+      await first;
+      await rejected;
+      assert.deepEqual(client.commands.map(c => c.command), ['setTemp']);
+      assert.equal(controller.available(), true);
+      assert.equal(controller.readTargetTemperature(), 24);
+      // The switch works again once MyTESY reports the setting.
+      state[feature.key] = 'on';
+      await platform.refresh();
+      assert.equal(controller.readFeature(feature), true);
+    }
+  }
+});
+
 test('invalid setting values never reach MQTT', async () => {
   const client = new TesyClient({ requestTimeout: 100 }, { connect: () => assert.fail('must not connect') });
   for (const { command } of FEATURES) await assert.rejects(client.sendCommand(snapshot()[MAC], command, { status: 'maybe' }), e => e.code === 'COMMAND');
