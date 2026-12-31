@@ -1,6 +1,6 @@
 {
   "name": "homebridge-tesy-convector-plus",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "TESY MyTESY cloud convectors for Homebridge: thermostat, presets, AirSafe, open window, anti-frost and child lock.",
   "displayName": "TESY Convector Plus",
   "main": "index.js",

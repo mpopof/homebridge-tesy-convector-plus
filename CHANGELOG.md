@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-31 (homebridge-tesy-convector-plus)
+
+- Send no command when MyTESY stops reporting a setting.
+
 ## 1.0.0 — 2026-12-31 (homebridge-tesy-convector-plus)
 
 - Fork of homebridge-tesy-native 1.0.3 under a new package name and platform alias.
