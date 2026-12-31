@@ -16,7 +16,7 @@ async function confirm(context, request, changes) {
 test('plugin registers the platform alias used by its configuration schema', () => {
   let registration;
   require('../index')({ registerPlatform: (...args) => { registration = args; } });
-  assert.deepEqual(registration.slice(0, 2), ['homebridge-tesy-native', 'TesyNative']);
+  assert.deepEqual(registration.slice(0, 2), ['homebridge-tesy-convector-plus', 'TesyConvectorPlus']);
   assert.equal(registration[2], TesyPlatform);
 });
 

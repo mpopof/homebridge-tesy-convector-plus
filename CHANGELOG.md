@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-beta.1 — 2026-12-31 (homebridge-tesy-convector-plus)
+
+- Fork of homebridge-tesy-native 1.0.3 under a new package name and platform alias.
+- Add AirSafe, Open Window, Anti-Frost and Child Lock switches, with plugin-wide and per-device options.
+
+The entries below are from homebridge-tesy-native.
+
 ## 1.0.3 — 2026-12-29
 
 - Report No Response and a thermostat fault when an active heating report has an expired, missing or invalid timestamp. Keep idle and Off devices available when only their timestamps are old.

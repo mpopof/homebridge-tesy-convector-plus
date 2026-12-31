@@ -1,8 +1,8 @@
 {
-  "name": "homebridge-tesy-native",
-  "version": "1.0.3",
-  "description": "TESY MyTESY cloud convectors for Homebridge: thermostats, temperature control and presets.",
-  "displayName": "TESY Native",
+  "name": "homebridge-tesy-convector-plus",
+  "version": "1.0.0-beta.1",
+  "description": "TESY MyTESY cloud convectors for Homebridge: thermostat, presets, AirSafe, open window, anti-frost and child lock.",
+  "displayName": "TESY Convector Plus",
   "main": "index.js",
   "type": "commonjs",
   "engines": {
@@ -21,17 +21,17 @@
     "heater"
   ],
   "author": {
-    "name": "Kosztyk",
-    "url": "https://github.com/Kosztyk"
+    "name": "mpopof",
+    "url": "https://github.com/mpopof"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Kosztyk/homebridge-tesy-native.git"
+    "url": "git+https://github.com/mpopof/homebridge-tesy-convector-plus.git"
   },
-  "homepage": "https://github.com/Kosztyk/homebridge-tesy-native#readme",
+  "homepage": "https://github.com/mpopof/homebridge-tesy-convector-plus#readme",
   "bugs": {
-    "url": "https://github.com/Kosztyk/homebridge-tesy-native/issues"
+    "url": "https://github.com/mpopof/homebridge-tesy-convector-plus/issues"
   },
   "files": [
     "index.js",
@@ -39,6 +39,7 @@
     "scripts/check.js",
     "config.schema.json",
     "config.example.json",
+    "assets/",
     "README.md",
     "CHANGELOG.md",
     "LICENSE",
@@ -57,5 +58,11 @@
   },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "contributors": [
+    {
+      "name": "Kosztyk",
+      "url": "https://github.com/Kosztyk"
+    }
+  ]
 }

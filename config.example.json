@@ -1,9 +1,9 @@
 {
-  "name": "TESY Native",
+  "name": "TESY Convector Plus",
   "username": "your-email@example.com",
   "password": "YOUR_MYTESY_PASSWORD",
   "userId": "YOUR_MYTESY_USER_ID",
   "exposePresets": true,
   "pollInterval": 30,
-  "platform": "TesyNative"
+  "platform": "TesyConvectorPlus"
 }

@@ -1,6 +1,12 @@
-# Homebridge TESY Native
+# Homebridge TESY Convector Plus
 
-[![certified-by-homebridge](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/homebridge/plugins/latest/assets/badges/homebridge-tesy-native.json&style=flat&logo=homebridge&logoColor=white&label=)](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge)
+<img src="https://raw.githubusercontent.com/mpopof/homebridge-tesy-convector-plus/main/assets/homebridge-icon.png" alt="Convector heater with a plus sign" width="100">
+
+> **This is a fork of [homebridge-tesy-native](https://github.com/Kosztyk/homebridge-tesy-native) by [Kosztyk](https://github.com/Kosztyk)**, based on version 1.0.3 and used under the MIT License. The thermostat, presets and MyTESY cloud connection are his work.
+
+**What this fork adds:** switches for **AirSafe**, **Open Window** detection, **Anti-Frost** and **Child Lock**.
+
+Please report problems with this version [here](https://github.com/mpopof/homebridge-tesy-convector-plus/issues), not to the original project.
 
 MyTESY cloud convectors in Apple Home, implemented from the cloud protocol in the supplied Home Assistant TESY integration 1.1.0. Home Assistant does not need to be running: this plugin communicates with MyTESY directly.
 
@@ -11,6 +17,7 @@ MyTESY cloud convectors in Apple Home, implemented from the cloud protocol in th
 - Exposes each convector as a native HomeKit **thermostat**, with **Off / Heat**, current temperature and a **10–30 °C** target in **1 °C** steps.
 - Shows active heating separately from a powered-on heater that is idle.
 - Adds optional **Comfort**, **Eco** and **Sleep** switches, on the same accessory.
+- Adds optional **AirSafe**, **Open Window**, **Anti-Frost** and **Child Lock** switches when MyTESY reports those settings.
 - Supports device naming and exclusions by MAC address, plus per-device preset visibility.
 - Restores accessories with stable IDs after a restart, preserving room assignments.
 - Keeps idle devices available even when their device timestamps stop advancing, following the supplied integration.
@@ -27,24 +34,26 @@ MyTESY cloud convectors in Apple Home, implemented from the cloud protocol in th
 
 This version implements the new MyTESY convector protocol from your integration. It recognises snapshots containing `status`, `temp` and `current_temp`. Legacy TESY Cloud devices and electric water heaters use different commands and are not imported.
 
-The supplied Home Assistant integration also calculates energy estimates and exposes diagnostic sensors. This plugin provides the HomeKit thermostat and presets; it does not reproduce those energy/history sensors or expose unverified writable controls for UV, lock or anti-frost.
+The supplied Home Assistant integration also calculates energy estimates and exposes diagnostic sensors. This plugin provides the HomeKit thermostat and presets; it does not reproduce those energy/history sensors.
 
 ## Installation
 
-Search for `homebridge-tesy-native` in the Homebridge UI. To install a local build instead, copy the tarball created by `npm pack` to `/tmp` on your Homebridge host and run the following commands.
+Search for `homebridge-tesy-convector-plus` in the Homebridge UI. To install a local build instead, copy the tarball created by `npm pack` to `/tmp` on your Homebridge host and run the following commands.
 
 ```bash
-sudo npm install -g /tmp/homebridge-tesy-native-1.0.3.tgz
+sudo npm install -g /tmp/homebridge-tesy-convector-plus-1.0.0-beta.1.tgz
 sudo hb-service restart
 ```
 
 The package contains the runtime files. There is no TypeScript compilation step. npm installs the MQTT dependency during installation. If your installation uses a different Homebridge restart method, restart it in the Homebridge UI instead.
 
-After restarting, open **Plugins → TESY Native → Settings**, fill in the three account fields, save and restart Homebridge again.
+After restarting, open **Plugins → TESY Convector Plus → Settings**, fill in the three account fields, save and restart Homebridge again.
 
 ## Account settings
 
-Use the **same email, password value and user ID** configured in your working Home Assistant TESY integration. Its `user_id` field is called `userId` here. It is an account identifier, not a MAC address or an email address. The plugin also accepts `user_id` in manually written JSON for compatibility.
+To find your user ID without Home Assistant, sign in at https://v4.mytesy.com on a computer, open the browser's developer tools (F12), select **Network**, refresh the page and filter for `get-my-devices`. The number after `userID=` in the request address is your user ID. That address also contains your password, so do not share it or a screenshot of it.
+
+If you already use the Home Assistant integration: use the **same email, password value and user ID** configured in your working Home Assistant TESY integration. Its `user_id` field is called `userId` here. It is an account identifier, not a MAC address or an email address. The plugin also accepts `user_id` in manually written JSON for compatibility.
 
 This plugin follows the integration's `/get-my-devices` authentication and does not try to obtain a user ID through a separate login flow. If the Home Assistant configuration uses a portal-provided password value, copy that exact value.
 
@@ -52,13 +61,13 @@ Add this object to the existing `platforms` array, or enter the values in the pl
 
 ```json
 {
-  "name": "TESY Native",
+  "name": "TESY Convector Plus",
   "username": "your-email@example.com",
   "password": "YOUR_MYTESY_PASSWORD",
   "userId": "YOUR_MYTESY_USER_ID",
   "exposePresets": true,
   "pollInterval": 30,
-  "platform": "TesyNative"
+  "platform": "TesyConvectorPlus"
 }
 ```
 
@@ -100,6 +109,17 @@ Preset temperature/time settings continue to use the values configured in MyTESY
 
 Apple Home may group the thermostat and switches into one accessory. Open its accessory settings and choose **Show as Separate Tiles** if you want separate tiles.
 
+## Heater setting switches
+
+| Switch | MyTESY command | Status field | Option |
+| --- | --- | --- | --- |
+| AirSafe | `setUV` | `uv` | `exposeAirSafe` |
+| Open Window | `setOpenedWindow` | `openedWindow` | `exposeOpenWindow` |
+| Anti-Frost | `setAntiFrost` | `antiFrost` | `exposeAntiFrost` |
+| Child Lock | `setLockDevice` | `lockedDevice` | `exposeChildLock` |
+
+All four options default to `true` and can also be set per device. AirSafe only does something on models that have it. Open Window turns the detection feature on or off; it is not a window sensor. A scene or Siri request that turns off all switches also turns these off.
+
 ## Refresh and availability
 
 | Setting | Default | Meaning |
@@ -138,7 +158,7 @@ Tests use Homebridge's real accessory and characteristic classes. They cover clo
 
 ## Publishing
 
-Maintainers can publish from the tested [source checkout](https://github.com/Kosztyk/homebridge-tesy-native) using an authorized npm account.
+Maintainers can publish from the tested [source checkout](https://github.com/mpopof/homebridge-tesy-convector-plus) using an authorized npm account.
 
 ```bash
 npm whoami
@@ -149,7 +169,6 @@ npm pack --dry-run
 npm publish --access public
 ```
 
-Once the published version is available on npm, create the matching GitHub release and request a new check on [Homebridge issue #1295](https://github.com/homebridge/plugins/issues/1295).
 
 ## References
 

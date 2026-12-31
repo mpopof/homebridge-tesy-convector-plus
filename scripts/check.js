@@ -15,6 +15,6 @@ function readJson(file) {
 const pkg = readJson('package.json');
 const schema = readJson('config.schema.json');
 const example = readJson('config.example.json');
-if (!pkg.keywords.includes('homebridge-plugin') || schema.pluginAlias !== 'TesyNative' || schema.pluginType !== 'platform') throw Error('Invalid Homebridge plugin metadata.');
+if (!pkg.keywords.includes('homebridge-plugin') || schema.pluginAlias !== 'TesyConvectorPlus' || schema.pluginType !== 'platform') throw Error('Invalid Homebridge plugin metadata.');
 if (example.platform !== schema.pluginAlias) throw Error('Example platform must match the Homebridge schema.');
 console.log('JavaScript syntax, JSON and plugin metadata are valid.');

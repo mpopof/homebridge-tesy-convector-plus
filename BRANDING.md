@@ -1,8 +1,5 @@
-# Vendor artwork
+# Icon
 
-`assets/homebridge-icon.png` is the official TESY vendor logo prepared as a 100 × 100 PNG for the Homebridge plugin catalog. Its proportions and artwork are preserved.
+`assets/homebridge-icon.png` is original artwork made for this fork: a convector heater with a plus sign. The source is `assets/homebridge-icon.svg`. `assets/icon-heat.png` is an alternative with the word "HEAT". Neither uses the TESY logo.
 
-- Official source page: https://tesy.com/
-- Original asset: https://tesy.com/web/images/logo_180px.svg
-
-The logo identifies the devices supported by this independent community plugin. The plugin is not affiliated with or endorsed by the manufacturer. Vendor names, logos and artwork remain the property of their respective owners and are not included in this repository's software license.
+This plugin is not affiliated with or endorsed by TESY. TESY and MyTESY are trademarks of their respective owners.

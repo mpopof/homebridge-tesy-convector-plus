@@ -1,3 +1,5 @@
+> This record comes from the original homebridge-tesy-native project and does not cover the switches added in this fork.
+
 # TESY Native 1.0.3 validation
 
 Tested on 29 December 2026 for [Homebridge review #1295](https://github.com/homebridge/plugins/issues/1295#issuecomment-8180128651). The test environment used real Homebridge characteristics, simulated MyTESY data and a local WebSocket broker. No physical heaters or live MyTESY accounts were used.

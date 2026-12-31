@@ -22,7 +22,7 @@ test('packaged JavaScript uses only literal require paths', () => {
 });
 
 test('the example provides the required MyTESY settings for the registered platform', () => {
-  assert.equal(schema.pluginAlias, 'TesyNative');
+  assert.equal(schema.pluginAlias, 'TesyConvectorPlus');
   assert.equal(example.platform, schema.pluginAlias);
   assert.deepEqual([...schema.schema.required].sort(), ['password', 'userId', 'username']);
   for (const key of schema.schema.required) {

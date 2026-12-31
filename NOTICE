@@ -1,3 +1,6 @@
+Fork of homebridge-tesy-native by Kosztyk (MIT).
+https://github.com/Kosztyk/homebridge-tesy-native
+
 This independently implemented Node.js plugin follows the MyTESY cloud
 protocol used in the user-supplied Home Assistant TESY integration (1.1.0).
 The supplied Python files and vendor JavaScript bundle are not distributed.
