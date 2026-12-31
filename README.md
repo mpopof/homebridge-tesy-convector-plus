@@ -41,7 +41,7 @@ The supplied Home Assistant integration also calculates energy estimates and exp
 Search for `homebridge-tesy-convector-plus` in the Homebridge UI. To install a local build instead, copy the tarball created by `npm pack` to `/tmp` on your Homebridge host and run the following commands.
 
 ```bash
-sudo npm install -g /tmp/homebridge-tesy-convector-plus-1.0.0-beta.1.tgz
+sudo npm install -g /tmp/homebridge-tesy-convector-plus-1.0.0.tgz
 sudo hb-service restart
 ```
 

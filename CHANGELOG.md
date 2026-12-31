@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0-beta.1 — 2026-12-31 (homebridge-tesy-convector-plus)
+## 1.0.0 — 2026-12-31 (homebridge-tesy-convector-plus)
 
 - Fork of homebridge-tesy-native 1.0.3 under a new package name and platform alias.
 - Add AirSafe, Open Window, Anti-Frost and Child Lock switches, with plugin-wide and per-device options.
